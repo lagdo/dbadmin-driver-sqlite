@@ -127,8 +127,8 @@ class Database extends AbstractDatabase
     public function getCreateTriggerQuery(string $table): string
     {
         $tableName = $this->_engine()->quote($table);
-        $query = "SELECT sql || ';;\n'
-FROM sqlite_master WHERE type = 'trigger' AND tbl_name = $tableName";
+        $query = "SELECT sql || ';;\n' FROM sqlite_master " .
+            "WHERE type = 'trigger' AND tbl_name = $tableName";
         return implode($this->_engine()->columnValues($query));
     }
 }
